@@ -28,7 +28,7 @@ function form(){$('#ov').style.display='block';$('#ov').innerHTML=`<div>${btn('c
 function draw(){const c=$('#cv'),x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);x.strokeStyle=x.fillStyle='#00b3ff';x.lineWidth=c.width/200;x.beginPath();pts.forEach(p=>x.lineTo(...p));x.closePath();x.stroke();pts.forEach(p=>{x.beginPath();x.arc(...p,c.width/40,0,7);x.fill()})}
 // perspective correction: unit square -> selected quad
 function scan(){const c=$('#cv'),k=img.width/c.width,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=pts.map(p=>[p[0]*k,p[1]*k]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])*k;
- const W=Math.round(Math.min(1400,Math.max(d(pts[0],pts[1]),d(pts[3],pts[2])))),H=Math.round(Math.min(2000,Math.max(d(pts[0],pts[3]),d(pts[1],pts[2]))));
+ const W=Math.round(Math.min(2000,Math.max(d(pts[0],pts[1]),d(pts[3],pts[2])))),H=Math.round(Math.min(2800,Math.max(d(pts[0],pts[3]),d(pts[1],pts[2]))));
  const ax=x1-x2,bx=x3-x2,sx=x0-x1+x2-x3,ay=y1-y2,by=y3-y2,sy=y0-y1+y2-y3,q=ax*by-bx*ay,g=(sx*by-bx*sy)/q,h=(ax*sy-sx*ay)/q;
  const s=document.createElement('canvas');s.width=img.width;s.height=img.height;const sc=s.getContext('2d');sc.drawImage(img,0,0);const src=sc.getImageData(0,0,s.width,s.height).data;
  const o=document.createElement('canvas');o.width=W;o.height=H;const oc=o.getContext('2d'),out=oc.createImageData(W,H),bw=$('#bw').checked;
@@ -41,9 +41,9 @@ async function read(c){$('#st').textContent=T('جاري القراءة…','Read
 const save=(n,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click()};
 const A={
  lang(){L=T('en','ar');localStorage.lang=L;render()},go(v){view=v;render()},co(v){cur=v;view='co';render()},close(){$('#ov').style.display='none'},new:form,
- async login(){const password=$('#pw').value;let why='';if(!SUPABASE_URL.startsWith('https://')||SUPABASE_KEY.startsWith('PUT_'))return alert(T('ملف config.js لم يتم تعديله: ضع رابط المشروع والمفتاح','config.js is not filled in: add the project URL and key'));for(const id of ['admin','accountant',...D.branches.map(b=>b.id)]){const r=await sb.auth.signInWithPassword({email:id+'@wazzup.app',password});if(!r.error){role=id;beat();return load()}why=r.error.message}alert(T('تعذر الدخول. تأكد من كلمة المرور والاتصال','Sign-in failed. Check the password and connection')+'\n\n'+why)},
+ async login(){const password=$('#pw').value;for(const id of ['admin','accountant',...D.branches.map(b=>b.id)]){const r=await sb.auth.signInWithPassword({email:id+'@wazzup.app',password});if(!r.error){role=id;beat();return load()}}alert(T('تعذر الدخول. تأكد من كلمة المرور والاتصال','Sign-in failed. Check the password and connection'))},
  async out(){await sb.auth.signOut();location.reload()},async install(){install.prompt()},
- async page(){if(!img)return;const c=scan();pages.push(c.toDataURL('image/jpeg',.65));await read(c)},
+ async page(){if(!img)return;const c=scan();pages.push(c.toDataURL('image/jpeg',.85));await read(c)},
  async save(){const no=$('#no').value.trim(),total=$('#tt').value,date=$('#dt').value,b=role=='admin'?$('#ib').value:role;if(!no||!total||!date||!pages.length)return alert(T('أضف صفحة وأكمل البيانات','Add a page and fill all fields'));
   const d=await PDFLib.PDFDocument.create();for(const u of pages){const j=await d.embedJpg(u),h=595*j.height/j.width;d.addPage([595,h]).drawImage(j,{x:0,y:0,width:595,height:h})}
   const file=b+'/'+crypto.randomUUID()+'.pdf';check(await sb.storage.from('inv').upload(file,new Blob([await d.save()],{type:'application/pdf'})));
