@@ -27,9 +27,12 @@ header{display:block;padding:12px}.brand{display:flex;align-items:center;justify
 @media(min-width:900px){.tabs,.filters{grid-auto-flow:row}}
 .rpt .av{width:100%;height:170px;padding:0}
 .bar{gap:6px}.bar .grow{flex:1}.who,.rl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who{font-size:16px}.who+br,.rl+br{display:none}.bar .grow .clk{display:block}.bar button{padding:6px 8px;font-size:14px}
+button.kpi{text-align:start;margin:0;width:100%}.chart{width:100%;height:auto}.chart text{fill:var(--t);font-size:9px;opacity:.75}.chart .val{opacity:1;font-weight:700}.gl{stroke:var(--l)}.avg{stroke:#c9a961;stroke-dasharray:4 4;stroke-width:1.5}
+.donut{width:170px;height:170px;border-radius:50%;margin:8px auto;display:grid;place-items:center}.donut span{background:var(--c);width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-weight:700}em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}.sw{width:56px;height:56px;border-radius:50%;border:3px solid var(--l)}
+#live{position:fixed;inset:0;z-index:20;background:#000;color:#fff;text-align:center;overflow:auto;padding:env(safe-area-inset-top) 8px 20px}#live>div:first-child{position:relative;max-width:600px;margin:auto}#live video{width:100%;display:block}#live canvas{position:absolute;inset:0;width:100%;height:100%}#live .row{justify-content:center}#live button{font-size:20px;padding:14px 28px}
 </style><div id="app"></div><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script src="config.js"></script><script src="main-v13.js"></script>
+<script src="config.js"></script><script src="main-v15.js"></script>
