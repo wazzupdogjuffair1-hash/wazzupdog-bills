@@ -38,6 +38,9 @@ textarea{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--l);
 .shake{display:inline-block;font-size:24px;animation:shake 1.6s infinite}@keyframes shake{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-18deg) scale(1.2)}20%,40%{transform:rotate(18deg) scale(1.2)}}.note{background:#c9a96133;border-radius:10px;padding:8px;margin:6px 0}.badge{float:inline-end}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}}
 .alert{display:inline-block;background:#d11f1f;color:#fff;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:700;margin-inline-start:4px;animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.18)}}.bar{flex-wrap:wrap}
+.bar{flex-wrap:wrap;justify-content:center}.bar .grow{flex:1 1 calc(100% - 70px);min-width:0}.bar .who{font-size:18px}.bar small{font-size:13px}.bar button{flex:1;min-width:46px;min-height:44px}.bar .grow .clk{display:inline}.bar .grow small{white-space:nowrap}
+.tabs .alert,.bar .alert{font-size:12px}.tabs button{position:relative}.tabs .alert{position:absolute;top:2px;inset-inline-end:2px;margin:0}.bar .alert{padding:0 5px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0}.apps button{display:flex;flex-direction:column;align-items:center;padding:10px 2px;font-size:12px}.apps span{font-size:28px}.fold{border-bottom:1px solid var(--l);padding:4px 0}.fold summary{font-size:17px;font-weight:700;padding:12px 0;cursor:pointer}
 </style><div id="app"></div><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="main-v24.js"></script>
+<script src="config.js"></script><script src="main-v25.js"></script>
